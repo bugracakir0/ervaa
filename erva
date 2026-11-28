@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sana</title>
+  <style>
+    :root {
+      --arka: #fff0f3;
+      --kart: #ffffff;
+      --yazi: #4a2c35;
+      --vurgu: #c9184a;
+    }
+    body[data-tema="gece"] {
+      --arka: #14122b;
+      --kart: #221f45;
+      --yazi: #e8e6ff;
+      --vurgu: #ff8fab;
+    }
+    body[data-tema="lavanta"] {
+      --arka: #f3eeff;
+      --kart: #ffffff;
+      --yazi: #3a2d5c;
+      --vurgu: #7b2cbf;
+    }
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: var(--arka);
+      color: var(--yazi);
+      text-align: center;
+      transition: background 0.4s, color 0.4s;
+    }
+    .temalar { padding: 15px; }
+    .temalar button {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--vurgu);
+      cursor: pointer;
+      margin: 0 5px;
+    }
+    header { padding: 40px 20px 30px; }
+    h1 { font-size: 2.6em; margin: 0 0 10px; color: var(--vurgu); }
+    h2 { color: var(--vurgu); }
+    section {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 25px;
+      background: var(--kart);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    ul { text-align: left; line-height: 1.9; }
+    .sayac { font-size: 2.2em; color: var(--vurgu); font-weight: bold; }
+    .galeri {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .galeri img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    footer { padding: 40px; font-size: 1.1em; }
+  </style>
+</head>
+<body data-tema="pembe">
+
+  <div class="temalar">
+    <button style="background:#ffb3c6" onclick="temaDegistir('pembe')"></button>
+    <button style="background:#221f45" onclick="temaDegistir('gece')"></button>
+    <button style="background:#b794f4" onclick="temaDegistir('lavanta')"></button>
+  </div>
+
+  <header>
+    <h1>Erva ❤️</h1>
+    <p>Bu sayfa senin için.</p>
+  </header>
+
+  <section>
+    <h2>Birlikte geçen gün(38)</h2>
+    <div class="sayac" id="sayac"></div>
+  </section>
+
+  <section>
+    <h2>Anılarımız</h2>
+    <div class="galeri">
+      <img src="foto1.jpeg" alt="Anı 1">
+      <img src="foto2.jpeg" alt="Anı 2">
+   
+    </div>
+  </section>
+
+  <section>
+    <h2>sabahtan beri seninle konusmayı bekliyorum..</h2>
+    <ul>
+      <li>gecmis olsn cnm</li>
+
+    </ul>
+  </section>
+
+  <section>
+    <h2>Bir not</h2>
+    <p>cok güzelsin ama hissettirmem gerekiyor bunu yaparak hissettirdiğimi düsünüyorm<3</p>
+  </section>
+
+  <footer>cok güzelsin 💌</footer>
+  
+  <script>
+    // Başlangıç tarihi: ilişkinizin başladığı gün (YIL-AY-GÜN)
+    var baslangic = new Date("2026-10-22");
+    var gun = Math.floor((new Date() - baslangic) / (1000 * 60 * 60 * 24));
+    document.getElementById("sayac").textContent = gun + " gün";
+
+    function temaDegistir(ad) {
+      document.body.setAttribute("data-tema", ad);
+      try { localStorage.setItem("tema", ad); } catch (e) {}
+    }
+    try {
+      var kayitli = localStorage.getItem("tema");
+      if (kayitli) temaDegistir(kayitli);
+    } catch (e) {}
+  </script>
+
+</body>
+</html>
+
